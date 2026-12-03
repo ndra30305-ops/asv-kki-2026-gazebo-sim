@@ -5,7 +5,7 @@ Simulasi kapal otonom (*Autonomous Surface Vehicle*, ASV) pada arena yang dibuat
 bola apung, berhenti untuk **mengambil foto** di kotak hijau (permukaan) dan kotak biru
 (bawah air), lalu **docking** dan menghitung waktu tempuh.
 
-> **Project-1** · Mata kuliah: [isi nama mata kuliah] · Oleh: [Nama] ([NIM]) · [Program Studi], Politeknik Negeri Batam
+> **Project-1** · Mata kuliah: Arsitektur Sistem Robot Cerdas RET502 · Oleh: Bintang Andra Nugraha (4222401079) · Robotika, Politeknik Negeri Batam
 
 ![Gazebo (kiri) dan RViz (kanan) setelah simulasi selesai](docs/images/gazebo_rviz.jpg)
 
@@ -115,7 +115,7 @@ sudo apt install -y ros-jazzy-desktop ros-jazzy-ros-gz python3-numpy
 
 # 2. Ambil kode ke dalam workspace
 mkdir -p ~/arena_ws/src && cd ~/arena_ws/src
-git clone https://github.com/<username-kamu>/asv-kki-2026-gazebo-sim.git
+git clone https://github.com/ndra30305-ops/asv-kki-2026-gazebo-sim.git
 
 # 3. Build
 source /opt/ros/jazzy/setup.bash
@@ -180,7 +180,7 @@ berhenti di dermaga (abu-abu) pada akhir misi, setelah melewati kotak biru dan k
 - **Foto bawah air:** seluruh gambar berwarna biru, sehingga **bentuk kotak belum terlihat**. Kamera
   dipasang terlalu dekat dengan kotak (lihat bagian Keterbatasan).
 
-**Waktu tempuh:** `[isi dari terminal, mis. 99 detik]`
+**Waktu tempuh:** `99 detik`
 
 ## ⚠️ Keterbatasan
 - Gerak kapal **kinematik**, tanpa gaya apung, hambatan air, atau gelombang.
