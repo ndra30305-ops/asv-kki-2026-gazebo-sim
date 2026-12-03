@@ -1,0 +1,72 @@
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Plane: XY
+      Cell Size: 5
+      Plane Cell Count: 14
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Arena (bola, dermaga, kotak)
+      Enabled: true
+      Topic:
+        Value: /arena_markers
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/Path
+      Name: Jalur rencana
+      Enabled: true
+      Color: 25; 160; 0
+      Line Style: Lines
+      Topic:
+        Value: /planned_path
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+    - Class: rviz_default_plugins/Path
+      Name: Jalur ditempuh
+      Enabled: true
+      Color: 255; 0; 0
+      Line Style: Lines
+      Topic:
+        Value: /traveled_path
+        Depth: 1
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Marker
+      Name: Kapal ASV
+      Enabled: true
+      Topic:
+        Value: /asv_marker
+        Depth: 1
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Image
+      Name: Kamera permukaan
+      Enabled: true
+      Topic:
+        Value: /camera/surface/image
+        Depth: 1
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: Kamera bawah air
+      Enabled: true
+      Topic:
+        Value: /camera/underwater/image
+        Depth: 1
+        Reliability Policy: Best Effort
+  Global Options:
+    Background Color: 245; 248; 250
+    Fixed Frame: world
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top Down
+      Scale: 14
+      X: 0
+      Y: 0
+      Angle: 0

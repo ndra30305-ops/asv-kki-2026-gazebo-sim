@@ -1,0 +1,446 @@
+<?xml version='1.0'?>
+<sdf version='1.8'>
+<world name='asv_arena'>
+  <physics name='p' type='dart'><max_step_size>0.004</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+  <plugin filename='gz-sim-physics-system' name='gz::sim::systems::Physics'/>
+  <plugin filename='gz-sim-user-commands-system' name='gz::sim::systems::UserCommands'/>
+  <plugin filename='gz-sim-scene-broadcaster-system' name='gz::sim::systems::SceneBroadcaster'/>
+  <plugin filename='gz-sim-sensors-system' name='gz::sim::systems::Sensors'><render_engine>ogre2</render_engine></plugin>
+
+  <!-- TERANG: ambient tinggi, tanpa bayangan gelap, langit biru muda -->
+  <scene><ambient>0.85 0.85 0.85 1</ambient><background>0.62 0.84 0.98 1</background><shadows>false</shadows></scene>
+  <light type='directional' name='sun'><cast_shadows>false</cast_shadows><pose>0 0 20 0 0 0</pose>
+    <diffuse>1 1 1 1</diffuse><specular>0.3 0.3 0.3 1</specular><direction>-0.3 0.2 -1</direction></light>
+  <light type='directional' name='fill'><cast_shadows>false</cast_shadows><pose>0 0 20 0 0 0</pose>
+    <diffuse>0.6 0.6 0.6 1</diffuse><specular>0 0 0 1</specular><direction>0.4 -0.3 -1</direction></light>
+
+    <model name='ground'><static>true</static><pose>0 0 -1.6 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>120 80 0.1</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>120 80 0.1</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.93 0.9 0.78 1</ambient><diffuse>0.93 0.9 0.78 1</diffuse></material></visual>
+      </link></model>
+    <model name='pool_floor'><static>true</static><pose>0 0 -1.2 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>60.0 30.0 0.1</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>60.0 30.0 0.1</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.85 0.95 1.0 1</ambient><diffuse>0.85 0.95 1.0 1</diffuse></material></visual>
+      </link></model>
+    <model name='water'><static>true</static><pose>0 0 0 0 0 0</pose>
+      <link name='l'>
+        <visual name='v'><geometry><box><size>60.0 30.0 0.01</size></box></geometry>
+          <transparency>0.55</transparency>
+          <material><ambient>0.45 0.8 0.95 1</ambient><diffuse>0.45 0.8 0.95 1</diffuse></material></visual>
+      </link></model>
+    <model name='wall_n'><static>true</static><pose>0 15.0 -0.3 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>60.0 0.3 1.8</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>60.0 0.3 1.8</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material></visual>
+      </link></model>
+    <model name='wall_s'><static>true</static><pose>0 -15.0 -0.3 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>60.0 0.3 1.8</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>60.0 0.3 1.8</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material></visual>
+      </link></model>
+    <model name='wall_w'><static>true</static><pose>-30.0 0 -0.3 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>0.3 30.0 1.8</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.3 30.0 1.8</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material></visual>
+      </link></model>
+    <model name='wall_e'><static>true</static><pose>30.0 0 -0.3 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>0.3 30.0 1.8</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.3 30.0 1.8</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material></visual>
+      </link></model>
+    <model name='wall_mid'><static>true</static><pose>0 0 -0.3 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>0.2 30.0 1.8</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.2 30.0 1.8</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material></visual>
+      </link></model>
+    <model name='L_green_1'><static>true</static><pose>-3.675631621841891 -5.220048899755501 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_2'><static>true</static><pose>-4.735126324368377 -1.960065199674002 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_3'><static>true</static><pose>-3.431132844335778 0.8109209453952744 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_4'><static>true</static><pose>-11.7440912795436 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_5'><static>true</static><pose>-13.618581907090466 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_6'><static>true</static><pose>-15.493072534637326 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_7'><static>true</static><pose>-17.36756316218419 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_8'><static>true</static><pose>-26.251018744906276 3.5004074979625095 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_9'><static>true</static><pose>-27.71801140994295 0.15892420537897323 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_green_10'><static>true</static><pose>-27.962510187449062 -3.1010594947025254 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_1'><static>true</static><pose>-5.468622656886716 -5.220048899755501 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_2'><static>true</static><pose>-6.446617766911164 -1.960065199674002 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_3'><static>true</static><pose>-5.142624286878565 1.0554197229013873 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_4'><static>true</static><pose>-11.7440912795436 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_5'><static>true</static><pose>-13.618581907090466 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_6'><static>true</static><pose>-15.493072534637326 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_7'><static>true</static><pose>-17.36756316218419 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_8'><static>true</static><pose>-24.45802770986145 3.1744091279543625 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_9'><static>true</static><pose>-26.006519967400163 0.07742461287693558 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_red_10'><static>true</static><pose>-26.169519152404238 -2.8565607171964142 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='L_dock_ball_1'><static>true</static><pose>-5.224123879380603 -12.936511817440913 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse>
+          <emissive>0.025 0.125 0.5 1</emissive></material></visual>
+      </link></model>
+    <model name='L_dock_ball_2'><static>true</static><pose>-5.224123879380603 -12.636511817440912 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse>
+          <emissive>0.025 0.125 0.5 1</emissive></material></visual>
+      </link></model>
+    <model name='L_dock_ball_3'><static>true</static><pose>-5.224123879380603 -12.336511817440911 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse>
+          <emissive>0.025 0.125 0.5 1</emissive></material></visual>
+      </link></model>
+    <model name='L_dock'><static>true</static><pose>-4.3276283618581886 -12.636511817440912 0.1 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>1.6 2.0 0.3</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.6 2.0 0.3</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+      </link></model>
+    <model name='L_surface_box'><static>true</static><pose>-22.013039934800325 -11.658516707416464 0.02 0 0 0</pose>
+      <link name='l'>
+        <visual name='v'><geometry><box><size>1.6 1.0 0.02</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse><emissive>0.1 0.5 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='L_underwater_box'><static>true</static><pose>-24.702526487367564 -8.724531377343112 -0.4 0 0 0</pose>
+      <link name='l'>
+        <visual name='v'><geometry><box><size>1.6 1.0 0.02</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse><emissive>0.0 0.1 0.6 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_1'><static>true</static><pose>3.675631621841891 -5.220048899755501 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_2'><static>true</static><pose>4.735126324368377 -1.960065199674002 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_3'><static>true</static><pose>3.431132844335778 0.8109209453952744 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_4'><static>true</static><pose>11.7440912795436 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_5'><static>true</static><pose>13.618581907090466 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_6'><static>true</static><pose>15.493072534637326 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_7'><static>true</static><pose>17.36756316218419 9.042379788101059 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_8'><static>true</static><pose>26.251018744906276 3.5004074979625095 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_9'><static>true</static><pose>27.71801140994295 0.15892420537897323 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_green_10'><static>true</static><pose>27.962510187449062 -3.1010594947025254 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse>
+          <emissive>0.05 0.425 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_1'><static>true</static><pose>5.468622656886716 -5.220048899755501 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_2'><static>true</static><pose>6.446617766911164 -1.960065199674002 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_3'><static>true</static><pose>5.142624286878565 1.0554197229013873 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_4'><static>true</static><pose>11.7440912795436 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_5'><static>true</static><pose>13.618581907090466 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_6'><static>true</static><pose>15.493072534637326 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_7'><static>true</static><pose>17.36756316218419 7.249388753056234 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_8'><static>true</static><pose>24.45802770986145 3.1744091279543625 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_9'><static>true</static><pose>26.006519967400163 0.07742461287693558 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_red_10'><static>true</static><pose>26.169519152404238 -2.8565607171964142 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>1.0 0.1 0.1 1</ambient><diffuse>1.0 0.1 0.1 1</diffuse>
+          <emissive>0.5 0.05 0.05 1</emissive></material></visual>
+      </link></model>
+    <model name='R_dock_ball_1'><static>true</static><pose>5.224123879380603 -12.936511817440913 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse>
+          <emissive>0.025 0.125 0.5 1</emissive></material></visual>
+      </link></model>
+    <model name='R_dock_ball_2'><static>true</static><pose>5.224123879380603 -12.636511817440912 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse>
+          <emissive>0.025 0.125 0.5 1</emissive></material></visual>
+      </link></model>
+    <model name='R_dock_ball_3'><static>true</static><pose>5.224123879380603 -12.336511817440911 0.0 0 0 0</pose>
+      <link name='l'>
+        <collision name='c'><geometry><sphere><radius>0.15</radius></sphere></geometry></collision>
+        <visual name='v'><geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse>
+          <emissive>0.025 0.125 0.5 1</emissive></material></visual>
+      </link></model>
+    <model name='R_dock'><static>true</static><pose>4.3276283618581886 -12.636511817440912 0.1 0 0 0</pose>
+      <link name='l'><collision name='c'><geometry><box><size>1.6 2.0 0.3</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>1.6 2.0 0.3</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+      </link></model>
+    <model name='R_surface_box'><static>true</static><pose>22.013039934800325 -11.658516707416464 0.02 0 0 0</pose>
+      <link name='l'>
+        <visual name='v'><geometry><box><size>1.6 1.0 0.02</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.1 0.85 0.2 1</ambient><diffuse>0.1 0.85 0.2 1</diffuse><emissive>0.1 0.5 0.1 1</emissive></material></visual>
+      </link></model>
+    <model name='R_underwater_box'><static>true</static><pose>24.702526487367564 -8.724531377343112 -0.4 0 0 0</pose>
+      <link name='l'>
+        <visual name='v'><geometry><box><size>1.6 1.0 0.02</size></box></geometry>
+          <transparency>0.0</transparency>
+          <material><ambient>0.05 0.25 1.0 1</ambient><diffuse>0.05 0.25 1.0 1</diffuse><emissive>0.0 0.1 0.6 1</emissive></material></visual>
+      </link></model>
+    <model name='asv'><pose>4.3276283618581886 -10.517522412387937 0.0 0 0 1.5707963267948966</pose>
+      <link name='base_link'><gravity>false</gravity>
+        <inertial><mass>7.5</mass><inertia><ixx>0.2</ixx><iyy>0.4</iyy><izz>0.5</izz></inertia></inertial>
+        <collision name='hull_c'><geometry><box><size>0.9 0.5 0.2</size></box></geometry></collision>
+        <visual name='hull_v'><geometry><box><size>0.9 0.5 0.2</size></box></geometry>
+          <material><ambient>1 0.5 0 1</ambient><diffuse>1 0.5 0 1</diffuse></material></visual>
+        <visual name='mast'><pose>-0.2 0 0.2 0 0 0</pose><geometry><box><size>0.1 0.1 0.3</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <sensor name='surface_cam' type='camera'><pose>0.40 0 0.25 0 0.35 0</pose>
+          <always_on>1</always_on><update_rate>15</update_rate><topic>camera/surface/image</topic>
+          <camera><horizontal_fov>1.4</horizontal_fov><image><width>640</width><height>480</height></image>
+            <clip><near>0.1</near><far>60</far></clip></camera></sensor>
+        <sensor name='underwater_cam' type='camera'><pose>0.0 0 -0.11 0 1.5708 0</pose>
+          <always_on>1</always_on><update_rate>15</update_rate><topic>camera/underwater/image</topic>
+          <camera><horizontal_fov>1.6</horizontal_fov><image><width>640</width><height>480</height></image>
+            <clip><near>0.05</near><far>10</far></clip></camera></sensor>
+      </link>
+      <plugin filename='gz-sim-velocity-control-system' name='gz::sim::systems::VelocityControl'/>
+      <plugin filename='gz-sim-odometry-publisher-system' name='gz::sim::systems::OdometryPublisher'>
+        <odom_frame>world</odom_frame><robot_base_frame>asv</robot_base_frame>
+        <dimensions>3</dimensions><odom_publish_frequency>30</odom_publish_frequency></plugin>
+    </model>
+</world>
+</sdf>
